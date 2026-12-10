@@ -19,7 +19,7 @@ const features = [
     icon: Sparkles,
     title: "AI-powered generation",
     description:
-      "Describe what you need and our AI produces high-quality, on-brand content in under 5 seconds — powered by the latest language models.",
+      "Describe what you need and our AI produces high-quality, on-brand content in under 5 seconds - powered by the latest language models.",
   },
   {
     icon: LayoutTemplate,

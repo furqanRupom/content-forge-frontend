@@ -9,7 +9,7 @@ const steps = [
     icon: LayoutTemplate,
     title: "Pick a template",
     description:
-      "Choose from 500+ templates built for every content type — or start from a blank prompt. Filter by goal, format or industry.",
+      "Choose from 500+ templates built for every content type - or start from a blank prompt. Filter by goal, format or industry.",
   },
   {
     step: "02",

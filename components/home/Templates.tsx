@@ -74,7 +74,7 @@ export default function TemplatesSection() {
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
               Browse templates crafted by expert copywriters. Filter by format,
-              industry or goal — then let AI do the heavy lifting.
+              industry or goal - then let AI do the heavy lifting.
             </p>
           </div>
           <Link

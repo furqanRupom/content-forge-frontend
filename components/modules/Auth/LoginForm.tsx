@@ -125,8 +125,8 @@ const LoginForm = ({ redirectPath }: LoginFormProps) => {
 
           <figure className="glass-soft mt-8 max-w-md rounded-2xl p-5">
             <blockquote className="text-[13px] leading-relaxed text-foreground/85">
-              “I wrote an entire email sequence in 20 minutes. ContentForge is
-              the tool I wish I had three years ago.”
+              I wrote an entire email sequence in 20 minutes. ContentForge is
+              the tool I wish I had three years ago.
             </blockquote>
             <figcaption className="mt-4 flex items-center gap-2.5">
               <span className="flex size-8 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">

@@ -26,7 +26,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: "ContentForge AI — Forge content that converts",
+    default: "ContentForge AI - Forge content that converts",
     template: "%s · ContentForge AI",
   },
   description:
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
   authors: [{ name: "ContentForge AI" }],
   openGraph: {
     title: "ContentForge AI",
-    description: "Forge content that actually converts — in seconds.",
+    description: "Forge content that actually converts - in seconds.",
     type: "website",
     siteName: "ContentForge AI",
   },
   twitter: {
     card: "summary_large_image",
     title: "ContentForge AI",
-    description: "Forge content that actually converts — in seconds.",
+    description: "Forge content that actually converts - in seconds.",
   },
 };
 

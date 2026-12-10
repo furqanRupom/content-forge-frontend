@@ -92,7 +92,7 @@ const RegisterForm = () => {
           <h1 className="mt-10 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.035em] xl:text-[2.9rem]">
             Start forging{" "}
             <span className="font-serif italic text-primary">great content</span>{" "}
-            today — free.
+            today - free.
           </h1>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
             Join 50,000+ creators who use ContentForge to write faster and
@@ -113,8 +113,8 @@ const RegisterForm = () => {
 
           <figure className="glass-soft mt-9 max-w-md rounded-2xl p-5">
             <blockquote className="text-[13px] leading-relaxed text-foreground/85">
-              “I wrote an entire email sequence in 20 minutes. ContentForge is
-              the tool I wish I had three years ago.”
+              I wrote an entire email sequence in 20 minutes. ContentForge is
+              the tool I wish I had three years ago.
             </blockquote>
             <figcaption className="mt-4 flex items-center gap-2.5">
               <span className="flex size-8 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
@@ -143,7 +143,7 @@ const RegisterForm = () => {
               Create your account
             </h2>
             <p className="mt-1 text-[13px] text-muted-foreground">
-              Free forever — upgrade when you&apos;re ready.
+              Free forever - upgrade when you&apos;re ready.
             </p>
           </div>
 

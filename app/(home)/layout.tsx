@@ -3,7 +3,7 @@ import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 
 export const metadata: Metadata = {
-  title: "ContentForge AI — AI-Powered Content Generation",
+  title: "ContentForge AI - AI-Powered Content Generation",
   description:
     "Create blogs, emails, ads, and social posts in seconds with 500+ expert templates and advanced AI generation. Start free, no credit card required.",
   keywords: [
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "ContentForge AI",
-    description: "Forge content that actually converts — in seconds.",
+    description: "Forge content that actually converts - in seconds.",
     type: "website",
   },
 };

@@ -87,7 +87,7 @@ export default function PricingSection() {
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground">
             ContentForge is completely free while we build out the roadmap.
-            Create without limits — no credit card, no trial clock.
+            Create without limits - no credit card, no trial clock.
           </p>
 
           <div className="mt-7 inline-flex items-center gap-3 rounded-full border border-border/70 bg-card/60 px-4 py-2 shadow-sm backdrop-blur-xl">

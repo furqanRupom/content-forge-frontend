@@ -6,7 +6,7 @@ import Reveal, { RevealItem } from "@/components/animations/Reveal";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about the mission, values, and core team behind ContentForge AI — crafting specialized production tools for modern content creators.",
+    "Learn about the mission, values, and core team behind ContentForge AI - crafting specialized production tools for modern content creators.",
 };
 
 const values = [
@@ -14,7 +14,7 @@ const values = [
     icon: Target,
     title: "Accuracy over hype",
     description:
-      "We build AI tools that actually work for real content needs — not demos that look good in screenshots but fail in production.",
+      "We build AI tools that actually work for real content needs - not demos that look good in screenshots but fail in production.",
   },
   {
     icon: Shield,
@@ -26,7 +26,7 @@ const values = [
     icon: Users,
     title: "Built for creators",
     description:
-      "Every feature is designed around the daily workflow of a real content creator — not an enterprise IT checklist.",
+      "Every feature is designed around the daily workflow of a real content creator - not an enterprise IT checklist.",
   },
   {
     icon: Zap,
@@ -81,7 +81,7 @@ export default function AboutPage() {
           <p className="mx-auto mt-6 max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
             ContentForge AI was born out of frustration with tools that
             overpromised and underdelivered. We are a small team of writers,
-            engineers and designers who believe AI should amplify creative work —
+            engineers and designers who believe AI should amplify creative work  - 
             not replace the craft behind it.
           </p>
         </Reveal>

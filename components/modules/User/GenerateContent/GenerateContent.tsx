@@ -38,8 +38,8 @@ import { ITemplate } from "@/types/template.types";
 const TONES = ["Professional", "Casual", "Formal", "Friendly", "Persuasive", "Playful", "Urgent", "Creative"];
 
 const MODELS = [
-  { value: "gemini-2.5-flash", label: "Gemini 2.5 Flash — Fast & Cheap" },
-  { value: "gemini-3.5-flash", label: "Gemini 3.5 Flash — fast" },
+  { value: "gemini-2.5-flash", label: "Gemini 2.5 Flash - Fast & Cheap" },
+  { value: "gemini-3.5-flash", label: "Gemini 3.5 Flash - fast" },
   { value: "gemini-3.5-flash-lite", label: "Flash-Lite" },
 ];
 
@@ -532,7 +532,7 @@ export default function GenerateContentPage() {
               }
             }}
             rows={1}
-            placeholder="Describe what you need — topic, audience, key details…"
+            placeholder="Describe what you need - topic, audience, key details…"
             disabled={isGenerating}
             className="max-h-36 min-h-10 flex-1 resize-none bg-transparent px-3 py-2 font-sans text-[13px] leading-relaxed text-foreground placeholder:text-muted-foreground/60 outline-none disabled:opacity-50"
           />

@@ -149,7 +149,7 @@ export default function TemplatesPage() {
             </span>
             {!isLoading && totalItems > 0 && (
               <span className="font-mono text-[11px] text-muted-foreground/60">
-                ({Math.min(totalItems, (currentPage - 1) * itemsPerPage + 1)}–
+                ({Math.min(totalItems, (currentPage - 1) * itemsPerPage + 1)}-
                 {Math.min(totalItems, currentPage * itemsPerPage)})
               </span>
             )}
