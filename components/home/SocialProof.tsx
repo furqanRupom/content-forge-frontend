@@ -75,7 +75,7 @@ export default function SocialProofSection() {
               <figure className="group relative flex h-full flex-col justify-between gap-6 rounded-2xl border border-border/60 bg-card/50 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:bg-card/75">
                 <Quote className="absolute right-5 top-5 size-8 text-primary/10 transition-colors group-hover:text-primary/20" aria-hidden />
                 <blockquote className="relative z-10 text-pretty text-[13px] leading-relaxed text-foreground/85 sm:text-sm">
-                  “{t.quote}”
+                  {t.quote}
                 </blockquote>
 
                 <figcaption className="flex items-center gap-3 border-t border-border/60 pt-4">
