@@ -136,7 +136,7 @@ const DataTablePagination = <TData,>({
     }
 
     return (
-        <div className="flex flex-col gap-3 border-t px-4 py-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 border-t border-border/60 px-4 py-3 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap items-center gap-2">
                 <Button
                     variant="outline"

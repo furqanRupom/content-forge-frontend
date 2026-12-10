@@ -1,7 +1,6 @@
 // @/app/(dashboard)/dashboard/history/DeleteGenerationDialog.tsx
 "use client"
 
-
 import { DeleteGenerationAction } from "@/app/(dashboard)/dashboard/generate/_action"
 import {
     AlertDialog,
@@ -16,6 +15,7 @@ import {
 import { IGenerationJobPayload } from "@/types/generation.types"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
+import { AlertTriangle } from "lucide-react"
 import { toast } from "sonner"
 
 interface Props {
@@ -55,25 +55,31 @@ export default function DeleteGenerationDialog({
 
             await queryClient.invalidateQueries({ queryKey: ["generations-history"] })
             router.refresh()
-        } catch (err: any) {
-            toast.error(err?.message || "Something went wrong during deletion execution steps")
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Something went wrong during deletion execution steps")
         }
     }
 
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent className="border-border bg-background">
+            <AlertDialogContent className="max-w-lg">
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Purge Generation Record History Entry?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        Are you sure you want to delete this generation metric entry?
-                        This action cannot be undone and will clear this execution instance data output from your log sequence logs.
+                    <div className="mb-2 flex size-10 items-center justify-center rounded-xl border border-destructive/20 bg-destructive/10 text-destructive">
+                        <AlertTriangle className="size-5" />
+                    </div>
+                    <AlertDialogTitle className="text-base font-semibold tracking-tight">
+                        Purge generation history entry?
+                    </AlertDialogTitle>
+                    <AlertDialogDescription className="text-xs leading-relaxed">
+                        Are you sure you want to delete this generation record? This action
+                        cannot be undone and will clear this execution instance&apos;s output
+                        from your history log.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
 
                 <AlertDialogFooter>
-                    <AlertDialogCancel disabled={isPending} className="border-border">
-                        Abort Step
+                    <AlertDialogCancel disabled={isPending}>
+                        Abort step
                     </AlertDialogCancel>
                     <AlertDialogAction
                         variant="destructive"
@@ -83,7 +89,7 @@ export default function DeleteGenerationDialog({
                             void handleDelete()
                         }}
                     >
-                        {isPending ? "Purging Record Matrix..." : "Confirm Purge"}
+                        {isPending ? "Purging record…" : "Confirm purge"}
                     </AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>

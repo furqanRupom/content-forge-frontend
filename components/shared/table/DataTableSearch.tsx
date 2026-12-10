@@ -15,7 +15,7 @@ interface DataTableSearchProps {
 
 const DataTableSearch = ({
     initialValue = "",
-    placeholder = "Search Templates...",
+    placeholder = "Search templates…",
     debounceMs = 700,
     isLoading,
     onDebouncedChange,
@@ -43,13 +43,13 @@ const DataTableSearch = ({
     };
 
     return (
-        <div className="relative  w-full md:max-w-lg">
-            <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+        <div className="relative w-full md:max-w-lg">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
                 placeholder={placeholder}
-                className="h-9 pr-9 pl-9"
+                className="h-9 rounded-full bg-muted/30 pl-9 pr-9 text-xs"
                 disabled={isLoading}
             />
 
@@ -57,13 +57,13 @@ const DataTableSearch = ({
                 <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
-                    className="absolute top-1/2 right-1 -translate-y-1/2"
+                    size="icon-sm"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-full text-muted-foreground hover:text-foreground"
                     onClick={handleClear}
                     aria-label="Clear search"
                     disabled={isLoading}
                 >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="size-3.5" />
                 </Button>
             )}
         </div>

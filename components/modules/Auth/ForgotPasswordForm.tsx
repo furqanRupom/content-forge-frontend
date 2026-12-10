@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowRight, ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import AppField from "@/components/shared/form/AppField";
@@ -84,7 +83,7 @@ export default function ForgotPasswordForm() {
                   label="Email address"
                   type="email"
                   placeholder="you@company.com"
-                  className="h-9 rounded-sm bg-muted/20 border-border/60 text-xs focus-visible:ring-1 focus-visible:ring-primary/40 transition-colors"
+                  className="h-10 rounded-xl bg-background/40 text-[13px]"
                 />
               </div>
             )}
@@ -92,7 +91,7 @@ export default function ForgotPasswordForm() {
 
           {/* Error Container */}
           {serverError && (
-            <Alert variant="destructive" className="p-3 rounded-sm bg-destructive/10 text-destructive border-destructive/20">
+            <Alert variant="destructive" className="rounded-xl border-destructive/20 bg-destructive/10 p-3">
               <AlertDescription className="text-xs font-semibold leading-tight">
                 {serverError}
               </AlertDescription>
@@ -106,7 +105,7 @@ export default function ForgotPasswordForm() {
                 isPending={isSubmitting || isPending}
                 pendingLabel="Sending reset link..."
                 disabled={!canSubmit}
-                className="w-full h-9 mt-10 rounded-sm text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-60 cursor-pointer"
+                className="mt-2 flex h-10 w-full items-center justify-center gap-1.5 text-[13px] font-semibold"
               >
                 <span>Send Reset Link</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -123,18 +122,13 @@ export default function ForgotPasswordForm() {
               setSubmitted(false);
               form.reset();
             }}
-            className="w-full h-9 rounded-sm border-border/60 hover:border-primary/40 text-xs font-bold bg-background shadow-sm cursor-pointer"
+            className="h-10 w-full text-[13px] font-semibold"
           >
             Resend email address
           </Button>
         </div>
       )}
 
-      <p className="text-center text-xs text-muted-foreground mt-5 border-t border-border/40 pt-3.5">
-        <Link href="/login" className="text-muted-foreground font-bold hover:text-primary inline-flex items-center gap-1.5 transition-colors">
-          <ArrowLeft className="w-3 h-3" /> Back to sign in
-        </Link>
-      </p>
     </div>
   );
 }

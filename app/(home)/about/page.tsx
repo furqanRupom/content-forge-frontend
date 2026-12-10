@@ -1,10 +1,12 @@
 import { Metadata } from "next";
-import { Zap, Target, Shield, Users } from "lucide-react";
+import { Zap, Target, Shield, Users, ArrowUpRight } from "lucide-react";
 import CTASection from "@/components/home/Cta";
+import Reveal, { RevealItem } from "@/components/animations/Reveal";
 
 export const metadata: Metadata = {
-  title: "About Us | ContentForge AI",
-  description: "Learn about the mission, values, and core team behind ContentForge AI — crafting specialized production tools for modern content creators.",
+  title: "About Us",
+  description:
+    "Learn about the mission, values, and core team behind ContentForge AI — crafting specialized production tools for modern content creators.",
 };
 
 const values = [
@@ -24,7 +26,7 @@ const values = [
     icon: Users,
     title: "Built for creators",
     description:
-      "Every feature is designed with the daily workflow of a real content creator in mind — not an enterprise IT checklist.",
+      "Every feature is designed around the daily workflow of a real content creator — not an enterprise IT checklist.",
   },
   {
     icon: Zap,
@@ -35,91 +37,124 @@ const values = [
 ];
 
 const team = [
-  { name: "Alex Morgan", role: "Co-founder & CEO", avatar: "AM", bio: "Former head of content at three Series B startups. Spent 8 years writing copy before building tools to do it better." },
-  { name: "Riya Patel", role: "Co-founder & CTO", avatar: "RP", bio: "ML engineer who built recommendation systems at scale. Obsessed with making AI outputs feel human." },
-  { name: "Leo Strauss", role: "Head of Design", avatar: "LS", bio: "Product designer with a background in editorial. Believes great tools get out of the writer's way." },
+  {
+    name: "Alex Morgan",
+    role: "Co-founder & CEO",
+    avatar: "AM",
+    bio: "Former head of content at three Series B startups. Spent eight years writing copy before building tools to do it better.",
+  },
+  {
+    name: "Riya Patel",
+    role: "Co-founder & CTO",
+    avatar: "RP",
+    bio: "ML engineer who built recommendation systems at scale. Obsessed with making AI outputs feel human.",
+  },
+  {
+    name: "Leo Strauss",
+    role: "Head of Design",
+    avatar: "LS",
+    bio: "Product designer with a background in editorial. Believes great tools get out of the writer's way.",
+  },
+];
+
+const numbers = [
+  { value: "2023", label: "Founded" },
+  { value: "50K+", label: "Creators" },
+  { value: "2.4M", label: "Pieces created" },
+  { value: "4.9★", label: "Average rating" },
 ];
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen pt-20 pb-0 relative overflow-hidden">
-      {/* Structural ambient background color glow */}
-      <div className="absolute w-96 h-96 -top-24 -left-24 rounded-full bg-primary/5 blur-[100px] pointer-events-none animate-pulse-slow" />
+    <main className="relative min-h-screen overflow-hidden pt-32">
+      <div className="page-glow" aria-hidden />
+      <div className="pointer-events-none absolute -left-32 top-20 size-96 rounded-full bg-primary/[0.06] blur-[110px]" />
+      <div className="pointer-events-none absolute -right-24 top-1/2 size-80 rounded-full bg-chart-2/[0.07] blur-[100px]" />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Mission Header */}
-        <div className="text-center py-12">
-          <div className="inline-flex items-center gap-1.5 bg-muted/60 border border-border/40 rounded-sm px-2.5 py-0.5 text-[10px] font-bold uppercase text-primary tracking-wider mb-2.5">
-            Our Mission
-          </div>
-          <h1 className="font-sans text-3xl sm:text-5xl font-bold tracking-tight mb-4 text-balance text-foreground">
-            We built the tool <br />
-            we <span className="text-primary">always wanted</span>
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-3xl py-10 text-center">
+          <span className="eyebrow">Our mission</span>
+          <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">
+            We built the tool{" "}
+            <span className="font-serif italic text-primary">we always wanted</span>
           </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed text-balance">
-            ContentForge AI was born out of frustration with tools that overpromised
-            and underdelivered. We're a small team of writers, engineers, and designers
-            who believe AI should amplify creative work — not replace the craft behind it.
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+            ContentForge AI was born out of frustration with tools that
+            overpromised and underdelivered. We are a small team of writers,
+            engineers and designers who believe AI should amplify creative work —
+            not replace the craft behind it.
           </p>
-        </div>
+        </Reveal>
 
-        {/* Values Matrix */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-16">
+        <Reveal stagger staggerAmount={0.08} className="mb-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {values.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="bg-card border border-border/60 rounded-sm p-5 shadow-sm transition-colors hover:border-primary/40 duration-200">
-              <div className="w-8 h-8 rounded-sm bg-primary/10 flex items-center justify-center mb-3.5">
-                <Icon className="w-4 h-4 text-primary" />
+            <RevealItem key={title}>
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-border/60 bg-card/50 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:bg-card/75">
+                <div className="pointer-events-none absolute -right-8 -top-8 size-24 rounded-full bg-primary/[0.06] blur-2xl transition-colors group-hover:bg-primary/[0.12]" />
+                <span className="mb-4 flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary">
+                  <Icon className="size-4" />
+                </span>
+                <h3 className="text-sm font-semibold tracking-tight text-foreground">{title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{description}</p>
               </div>
-              <h3 className="font-sans font-bold text-sm text-foreground mb-1.5 tracking-tight">{title}</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
-            </div>
+            </RevealItem>
           ))}
-        </div>
+        </Reveal>
 
-        {/* Team Profiles */}
-        <div className="mb-16">
-          <div className="text-center mb-8">
-            <h2 className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              The <span className="text-primary">people</span> behind ContentForge
-            </h2>
-          </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {team.map((member) => (
-              <div key={member.name} className="bg-card border border-border/60 rounded-sm p-5 text-center shadow-sm hover:border-primary/40 transition-colors duration-200">
-                <div className="w-12 h-12 rounded-sm bg-primary text-primary-foreground flex items-center justify-center mx-auto mb-3 text-xs font-bold shadow-sm">
+        <Reveal className="mb-8 text-center">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
+            The people
+          </span>
+          <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+            Behind <span className="font-serif italic text-primary">ContentForge</span>
+          </h2>
+        </Reveal>
+
+        <Reveal stagger staggerAmount={0.08} className="mb-20 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {team.map((member) => (
+            <RevealItem key={member.name}>
+              <div className="group h-full rounded-2xl border border-border/60 bg-card/50 p-6 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:bg-card/75">
+                <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary text-sm font-bold tracking-wider text-primary-foreground shadow-[0_16px_30px_-18px_color-mix(in_oklch,var(--primary)_80%,transparent)]">
                   {member.avatar}
                 </div>
-                <h3 className="font-sans font-bold text-sm text-foreground mb-0.5 tracking-tight">{member.name}</h3>
-                <p className="text-[10px] font-bold text-primary uppercase tracking-wide mb-2.5">{member.role}</p>
-                <p className="text-xs text-muted-foreground leading-relaxed text-balance">{member.bio}</p>
+                <h3 className="text-sm font-semibold tracking-tight text-foreground">{member.name}</h3>
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
+                  {member.role}
+                </p>
+                <p className="mt-3 text-pretty text-xs leading-relaxed text-muted-foreground">
+                  {member.bio}
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
+            </RevealItem>
+          ))}
+        </Reveal>
 
-        {/* Statistics Grid */}
-        <div className="bg-card border border-border/60 rounded-sm p-8 text-center mb-12 shadow-sm">
-          <h2 className="font-sans text-base font-bold text-foreground mb-6 tracking-tight">ContentForge by the numbers</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-            {[
-              { value: "2023", label: "Founded" },
-              { value: "50K+", label: "Creators" },
-              { value: "2.4M", label: "Pieces created" },
-              { value: "4.9★", label: "Average rating" },
-            ].map(({ value, label }) => (
-              <div key={label} className="flex flex-col items-center">
-                <div className="font-sans text-2xl font-bold text-primary tracking-tight mb-0.5">{value}</div>
-                <div className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">{label}</div>
-              </div>
-            ))}
+        <Reveal className="mb-8">
+          <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-card/60 p-8 backdrop-blur-xl sm:p-10">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+            <div className="mb-8 flex items-center justify-between gap-4">
+              <h2 className="text-base font-semibold tracking-tight text-foreground">
+                ContentForge by the numbers
+              </h2>
+              <ArrowUpRight className="size-4 text-muted-foreground/50" />
+            </div>
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+              {numbers.map(({ value, label }) => (
+                <div key={label} className="flex flex-col items-center text-center">
+                  <div className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+                    {value}
+                  </div>
+                  <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    {label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
 
-      <div className="mt-0">
-        <CTASection />
-      </div>
+      <CTASection />
     </main>
   );
 }

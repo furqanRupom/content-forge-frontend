@@ -7,10 +7,8 @@ import { useMutation } from "@tanstack/react-query";
 import { ArrowRight, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 
-import AppField from "@/components/shared/form/AppField";
 import AppSubmitButton from "@/components/shared/form/AppSubmitButton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Label } from "@/components/ui/label";
 
 import { verifyEmailAction } from "@/app/(authGroup)/verify-email/_action";
 import { IVerifyEmailPayload, verifyEmailZodSchema } from "@/zod/auth.validation";
@@ -150,7 +148,7 @@ const { mutateAsync, isPending } = useMutation({
                       onChange={(e) => handleChange(e.target, idx, field)}
                       onKeyDown={(e) => handleKeyDown(e, idx)}
                       required
-                      className="w-11 h-11 text-center font-sans font-bold text-base rounded-sm bg-muted/20 border border-border/60 focus:border-primary focus:ring-1 focus:ring-primary/40 outline-none transition-colors disabled:opacity-50"
+                      className="size-11 rounded-xl border border-input/80 bg-background/40 text-center font-mono text-base font-bold outline-none transition-all focus:border-primary/70 focus:ring-3 focus:ring-primary/20 disabled:opacity-50 sm:size-12"
                     />
                   ))}
                 </div>
@@ -168,7 +166,7 @@ const { mutateAsync, isPending } = useMutation({
 
         {/* Global Error Container */}
         {serverError && (
-          <Alert variant="destructive" className="p-3 rounded-sm bg-destructive/10 text-destructive border-destructive/20">
+          <Alert variant="destructive" className="rounded-xl border-destructive/20 bg-destructive/10 p-3">
             <AlertDescription className="text-xs font-semibold leading-tight">
               {serverError}
             </AlertDescription>
@@ -182,7 +180,7 @@ const { mutateAsync, isPending } = useMutation({
               isPending={isSubmitting || isPending}
               pendingLabel="Verifying account identity..."
               disabled={!canSubmit || code.some((val) => val === "")}
-              className="w-full h-9 rounded-sm text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-60 cursor-pointer"
+              className="flex h-10 w-full items-center justify-center gap-1.5 text-[13px] font-semibold"
             >
               <span>Verify Account</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -192,12 +190,12 @@ const { mutateAsync, isPending } = useMutation({
       </form>
 
       <div className="mt-4 flex flex-col sm:flex-row gap-2 items-center justify-between text-xs border-t border-border/40 pt-3.5">
-        <span className="text-muted-foreground">Didn't receive a code?</span>
+        <span className="text-muted-foreground">Didn&apos;t receive a code?</span>
         <button
           type="button"
           onClick={handleResend}
           disabled={resending || isPending}
-          className="text-primary font-bold hover:underline inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary transition-colors hover:underline disabled:opacity-50"
         >
           <RefreshCw className={`w-3 h-3 ${resending ? "animate-spin" : ""}`} />
           Resend Code

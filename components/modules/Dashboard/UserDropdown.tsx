@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { userLogout } from "@/services/auth.service";
@@ -20,7 +20,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
 interface UserDropdownProps {
-  userInfo: UserInfo & {image?:string};
+  userInfo: UserInfo & { image?: string };
 }
 
 const UserDropdown = ({ userInfo }: UserDropdownProps) => {
@@ -28,19 +28,15 @@ const UserDropdown = ({ userInfo }: UserDropdownProps) => {
   const queryClient = useQueryClient();
   const [isPending, startTransition] = useTransition();
 
-  // Extract the fallback letter securely
-  const nameFallbackChar = userInfo?.name ? userInfo.name.trim().charAt(0).toUpperCase() : 'U';
+  const nameFallbackChar = userInfo?.name
+    ? userInfo.name.trim().charAt(0).toUpperCase()
+    : "U";
 
   const handleLogout = () => {
     startTransition(async () => {
       try {
-        // 1. Notify express backend to clear tokens 
         await userLogout();
-
-        // 2. Wipe client cache to clear stale user records
         queryClient.clear();
-
-        // 3. Force hard browser replacement to login to let middleware handle fresh states
         router.push("/login");
       } catch (error) {
         console.error("Logout runtime error:", error);
@@ -54,70 +50,86 @@ const UserDropdown = ({ userInfo }: UserDropdownProps) => {
         <Button
           variant="outline"
           size="icon"
-          className="rounded-sm h-8 w-8 shrink-0 border-border/60 bg-muted/20 hover:bg-accent cursor-pointer p-0 overflow-hidden"
+          className="size-9 shrink-0 cursor-pointer overflow-hidden rounded-full border-border/60 bg-muted/20 p-0 hover:border-primary/30 hover:bg-accent"
+          aria-label="Open user menu"
         >
-          {/* Avatar Trigger with dynamic fallback layer */}
-          <Avatar className="w-full h-full rounded-sm">
+          <Avatar className="size-full rounded-full">
             {userInfo?.image ? (
-              <AvatarImage 
-                src={userInfo.image} 
-                alt={userInfo?.name || "User Dropdown Identity"} 
-                className="object-cover" 
+              <AvatarImage
+                src={userInfo.image}
+                alt={userInfo?.name || "User avatar"}
+                className="object-cover"
               />
             ) : null}
-            <AvatarFallback className="rounded-sm font-sans font-bold text-xs bg-primary/10 text-primary w-full h-full flex items-center justify-center">
+            <AvatarFallback className="flex size-full items-center justify-center rounded-full bg-primary/12 text-xs font-bold text-primary">
               {nameFallbackChar}
             </AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-56 p-2 rounded-sm bg-popover border-border/60 shadow-lg mt-1">
-        <DropdownMenuLabel className="font-normal px-2 py-1.5">
-          <div className="flex flex-col space-y-1">
-            <p className="text-xs font-bold text-foreground leading-none truncate">
-              {userInfo?.name}
-            </p>
-            <p className="text-[10px] text-muted-foreground leading-none truncate">
-              {userInfo?.email}
-            </p>
-            <p className="text-[10px] font-bold text-primary capitalize tracking-wider pt-0.5 leading-none">
-              {userInfo?.role ? userInfo.role.toLowerCase().replace("_", " ") : "Access Role"}
-            </p>
+      <DropdownMenuContent
+        align="end"
+        className="mt-1 w-60 rounded-xl p-1.5"
+      >
+        <DropdownMenuLabel className="px-2 py-2 font-normal">
+          <div className="flex items-center gap-3">
+            <Avatar className="size-9 rounded-full">
+              {userInfo?.image ? (
+                <AvatarImage src={userInfo.image} alt={userInfo?.name || "User avatar"} />
+              ) : null}
+              <AvatarFallback className="bg-primary/12 text-xs font-bold text-primary">
+                {nameFallbackChar}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold leading-none text-foreground">
+                {userInfo?.name}
+              </p>
+              <p className="mt-1 truncate text-[10px] leading-none text-muted-foreground">
+                {userInfo?.email}
+              </p>
+              <p className="mt-1 text-[9px] font-semibold capitalize leading-none tracking-wider text-primary">
+                {userInfo?.role
+                  ? userInfo.role.toLowerCase().replace("_", " ")
+                  : "Access Role"}
+              </p>
+            </div>
           </div>
         </DropdownMenuLabel>
 
-        <DropdownMenuSeparator className="my-1 border-border/60" />
+        <DropdownMenuSeparator className="my-1" />
 
         <DropdownMenuItem asChild>
           <Link
             href="/profile"
-            className="flex items-center gap-2 px-2 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground rounded-sm cursor-pointer"
+            className="flex cursor-pointer items-center gap-2 py-2 text-xs font-medium text-muted-foreground focus:text-foreground"
           >
-            <User className="h-3.5 w-3.5" />
-            <span>My Profile</span>
+            <User className="size-3.5" />
+            <span>My profile</span>
           </Link>
         </DropdownMenuItem>
 
         <DropdownMenuItem asChild>
           <Link
             href="/change-password"
-            className="flex items-center gap-2 px-2 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground rounded-sm cursor-pointer"
+            className="flex cursor-pointer items-center gap-2 py-2 text-xs font-medium text-muted-foreground focus:text-foreground"
           >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Change Password</span>
+            <ShieldCheck className="size-3.5" />
+            <span>Change password</span>
           </Link>
         </DropdownMenuItem>
 
-        <DropdownMenuSeparator className="my-1 border-border/60" />
+        <DropdownMenuSeparator className="my-1" />
 
         <DropdownMenuItem
           disabled={isPending}
           onClick={handleLogout}
-          className="flex items-center gap-2 px-2 py-1.5 text-xs font-bold text-destructive focus:bg-destructive/10 focus:text-destructive rounded-sm cursor-pointer disabled:opacity-50"
+          className="flex cursor-pointer items-center gap-2 py-2 text-xs font-medium disabled:opacity-50"
+          variant="destructive"
         >
-          <LogOut className="h-3.5 w-3.5" />
-          <span>{isPending ? "Logging out..." : "Logout Account"}</span>
+          <LogOut className="size-3.5" />
+          <span>{isPending ? "Logging out…" : "Log out"}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

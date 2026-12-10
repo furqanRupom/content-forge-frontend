@@ -15,7 +15,7 @@ import { useRowActionModalState } from "@/hooks/useRowActionModalState"
 import { useServerManagedDataTable } from "@/hooks/useServerManagedDataTable"
 import { useServerManagedDataTableSearch } from "@/hooks/useServerManagedDataTableSearch"
 import Link from "next/link"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
 
 const DEFAULT_PAGE = 1
@@ -71,21 +71,26 @@ const TemplatesTable = ({ initialQueryString }: { initialQueryString: string }) 
 
     return (
         <>
-            <div className="space-y-4">
-                {/* Top Control Bar holding global table action options */}
-                <div className="flex items-center justify-between gap-3">
-                    <div className="flex-1 max-w-sm">
-                
+            <div className="animate-page-in space-y-5">
+                {/* Page header */}
+                <div className="flex flex-col justify-between gap-4 border-b border-border/50 pb-4 sm:flex-row sm:items-end">
+                    <div className="space-y-1.5">
+                        <span className="eyebrow">
+                            <Plus className="size-3" />
+                            Template library
+                        </span>
+                        <h1 className="text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl">
+                            Manage <span className="font-serif italic text-primary">templates</span>
+                        </h1>
+                        <p className="text-[13px] text-muted-foreground">
+                            Create, update, and organize AI generation templates across the platform.
+                        </p>
                     </div>
 
-                    <Link
-                        href="/manager/dashboard/add-template"
-                        className=""
-                    >
-                  
-                        <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3.5 font-bold rounded-sm shadow-sm transition-all cursor-pointer">
-                            <Plus className="mr-2 h-4 w-4" />
-                           Add Template
+                    <Link href="/manager/dashboard/add-template" className="shrink-0">
+                        <Button size="sm" className="h-9 gap-1.5 px-3.5 text-xs font-semibold">
+                            <Plus className="size-3.5" />
+                            Add template
                         </Button>
                     </Link>
                 </div>

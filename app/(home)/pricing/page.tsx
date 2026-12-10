@@ -1,11 +1,13 @@
 import { Metadata } from "next";
-import { HelpCircle } from "lucide-react";
+import { HelpCircle, Plus } from "lucide-react";
 import PricingSection from "@/components/home/Pricing";
 import CTASection from "@/components/home/Cta";
+import Reveal from "@/components/animations/Reveal";
 
 export const metadata: Metadata = {
-  title: "Pricing Plans | ContentForge AI",
-  description: "Explore our plans and transparent platform guidelines. Get started instantly with our production-ready free generation tier.",
+  title: "Pricing Plans",
+  description:
+    "Explore our plans and transparent platform guidelines. Get started instantly with our production-ready free generation tier.",
 };
 
 const faqs = [
@@ -15,7 +17,7 @@ const faqs = [
   },
   {
     q: "What counts as a generation?",
-    a: "Each time you process or generate text from a prompt or structural template, it counts as a single generation. Regenerating or tweaking an output also utilizes one generation credit.",
+    a: "Each time you process or generate text from a prompt or structural template, it counts as a single generation. Regenerating or tweaking an output also uses one generation credit.",
   },
   {
     q: "Do unused daily generations roll over?",
@@ -23,7 +25,7 @@ const faqs = [
   },
   {
     q: "Do I need to link a credit card to get started?",
-    a: "Not at all. You can authenticate directly using your email, Google, or GitHub profile. No billing information or credit cards are collected.",
+    a: "Not at all. You can authenticate directly using your email, Google or GitHub profile. No billing information or credit cards are collected.",
   },
   {
     q: "Is my generated content private?",
@@ -33,47 +35,51 @@ const faqs = [
 
 export default function PricingPage() {
   return (
-    <main className="min-h-screen pt-16 relative overflow-hidden bg-background">
-      {/* Structural subtle ambient lighting node */}
-      <div className="absolute w-96 h-96 -top-24 left-1/2 -translate-x-1/2 rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
+    <main className="relative min-h-screen overflow-hidden bg-background pt-24">
+      <div className="page-glow" aria-hidden />
+      <div className="pointer-events-none absolute left-1/2 top-0 size-96 -translate-x-1/2 rounded-full bg-primary/[0.06] blur-[110px]" />
 
-      {/* Renders pricing section structure */}
       <PricingSection />
 
-      {/* FAQ Matrix Layout */}
-      <section className="py-16 relative z-10 border-t border-border/40">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-1.5 bg-muted/60 border border-border/40 rounded-sm px-2.5 py-0.5 text-[10px] font-bold uppercase text-primary tracking-wider mb-2.5">
-              <HelpCircle className="w-3 h-3" />
+      <section className="relative z-10 border-t border-border/50 py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <Reveal className="mb-10 text-center">
+            <span className="eyebrow">
+              <HelpCircle className="size-3.5" />
               FAQ
-            </div>
-            <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Questions? <span className="text-primary">Answered.</span>
+            </span>
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+              Questions?{" "}
+              <span className="font-serif italic text-primary">Answered.</span>
             </h2>
-          </div>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+              Everything you need to know before you start writing.
+            </p>
+          </Reveal>
 
-          <div className="space-y-3.5">
-            {faqs.map((faq, i) => (
-              <div 
-                key={i} 
-                className="bg-card border border-border/60 rounded-sm p-5 shadow-sm transition-colors hover:border-primary/30 duration-200"
+          <Reveal stagger staggerAmount={0.06} className="space-y-3">
+            {faqs.map((faq) => (
+              <div
+                key={faq.q}
+                data-reveal-item
+                className="group overflow-hidden rounded-2xl border border-border/60 bg-card/50 backdrop-blur-xl transition-colors hover:border-primary/25"
               >
-                <h3 className="font-sans font-bold text-sm text-foreground mb-1.5 tracking-tight">
-                  {faq.q}
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {faq.a}
-                </p>
+                <details className="group/faq">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[13px] font-semibold tracking-tight text-foreground [&::-webkit-details-marker]:hidden">
+                    {faq.q}
+                    <Plus className="size-4 shrink-0 text-primary transition-transform duration-300 group-open/faq:rotate-45" />
+                  </summary>
+                  <p className="max-w-2xl px-5 pb-5 text-xs leading-relaxed text-muted-foreground">
+                    {faq.a}
+                  </p>
+                </details>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <div className="mt-0">
-        <CTASection />
-      </div>
+      <CTASection />
     </main>
   );
 }

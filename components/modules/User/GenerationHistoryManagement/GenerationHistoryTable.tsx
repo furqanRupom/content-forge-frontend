@@ -26,7 +26,6 @@ const GenerationsHistoryTable = ({ initialQueryString }: { initialQueryString: s
         deletingItem,
         isDeleteDialogOpen,
         onDeleteOpenChange,
-        tableActions,
     } = useRowActionModalState<IGenerationJobPayload>({
         enableView:false,
         enableEdit:false,
@@ -69,15 +68,26 @@ const GenerationsHistoryTable = ({ initialQueryString }: { initialQueryString: s
 
     return (
         <>
-            <div className="space-y-4">
-                {/* Upper Engine Bar Controller */}
-                <div className="flex items-center justify-between gap-3">
-                    <div className="flex-1 max-w-sm" />
+            <div className="animate-page-in space-y-5">
+                {/* Page header */}
+                <div className="flex flex-col justify-between gap-4 border-b border-border/50 pb-4 sm:flex-row sm:items-end">
+                    <div className="space-y-1.5">
+                        <span className="eyebrow">
+                            <Wand2 className="size-3" />
+                            Archive
+                        </span>
+                        <h1 className="text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl">
+                            Generation <span className="font-serif italic text-primary">history</span>
+                        </h1>
+                        <p className="text-[13px] text-muted-foreground">
+                            Review past AI content generation jobs, export results, and track usage.
+                        </p>
+                    </div>
 
-                    <Link href="/dashboard/generate">
-                        <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3.5 font-bold rounded-sm shadow-sm transition-all cursor-pointer">
-                            <Wand2 className="mr-2 h-3.5 w-3.5" />
-                            Launch AI Studio
+                    <Link href="/dashboard/generate" className="shrink-0">
+                        <Button size="sm" className="h-9 gap-1.5 px-3.5 text-xs font-semibold">
+                            <Wand2 className="size-3.5" />
+                            Launch AI studio
                         </Button>
                     </Link>
                 </div>

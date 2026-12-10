@@ -2,11 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, LayoutTemplate } from "lucide-react";
+import { ArrowRight, LayoutTemplate, Layers } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getAllTemplates } from "@/services/template.service";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
+import Reveal from "@/components/animations/Reveal";
 
 export interface ITemplate {
   id: string;
@@ -28,7 +29,6 @@ export interface ITemplate {
 export default function TemplatesSection() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-  // Fetch all templates via server payload
   const { data, isLoading } = useQuery({
     queryKey: ["templates", "active-library"],
     queryFn: async () => {
@@ -39,144 +39,159 @@ export default function TemplatesSection() {
 
   const templates: ITemplate[] = data?.success ? data?.data : [];
 
-  // Generate a dynamic list of unique categories and count how many templates exist for each
-  const categoryMap = templates.reduce((acc, current) => {
-    acc[current.category] = (acc[current.category] || 0) + 1;
-    return acc;
-  }, {} as Record<string, number>);
+  const categoryMap = templates.reduce(
+    (acc, current) => {
+      acc[current.category] = (acc[current.category] || 0) + 1;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
 
   const dynamicCategories = Object.entries(categoryMap).map(([name, count]) => ({
     name,
     count,
   }));
 
-  // Filter templates dynamically by state
-  const filteredTemplates = selectedCategory === "All"
-    ? templates.slice(0, 6) // Limit to 6 prominent elements for section layout aesthetics
-    : templates.filter(t => t.category === selectedCategory).slice(0, 6);
+  const filteredTemplates =
+    selectedCategory === "All"
+      ? templates.slice(0, 6)
+      : templates.filter((t) => t.category === selectedCategory).slice(0, 6);
 
   return (
-    <section className="relative pt-12 pb-16 overflow-hidden">
-      {/* Background radial ambient glow tied to style configuration defaults */}
-      <div className="absolute w-80 h-80 bottom-0 left-0 rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
+    <section className="relative overflow-hidden py-20 sm:py-24">
+      <div className="pointer-events-none absolute -left-32 bottom-0 size-80 rounded-full bg-primary/[0.06] blur-[100px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <div className="inline-flex items-center gap-1.5 bg-muted/60 border border-border/40 rounded-sm px-2.5 py-0.5 text-[10px] font-bold uppercase text-primary tracking-wider mb-2.5">
-              <LayoutTemplate className="w-3 h-3" />
-              Template Library
-            </div>
-            <h2 className="font-sans text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Start from a <span className="text-primary">proven template</span>
+            <span className="eyebrow">
+              <LayoutTemplate className="size-3.5" />
+              Template library
+            </span>
+            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+              Start from a{" "}
+              <span className="font-serif italic text-primary">proven template</span>
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-muted-foreground max-w-lg leading-relaxed text-balance">
-              Browse templates crafted by expert copywriters. Filter by format, industry, or goal — then let AI do the heavy lifting.
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">
+              Browse templates crafted by expert copywriters. Filter by format,
+              industry or goal — then let AI do the heavy lifting.
             </p>
           </div>
-          <Link href="/templates" className="flex-shrink-0">
-            <span className="flex items-center gap-1 text-xs font-semibold text-primary hover:underline underline-offset-4 group cursor-pointer">
-              View all templates
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
+          <Link
+            href="/templates"
+            className="group inline-flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-primary"
+          >
+            View all templates
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
-        </div>
+        </Reveal>
 
-        {/* Dynamic Category Pills Menu Selector */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="mb-8 flex flex-wrap gap-2">
           <button
             onClick={() => setSelectedCategory("All")}
-            className={`text-[11px] font-medium px-3.5 py-1 rounded-sm shadow-xs transition-all cursor-pointer ${selectedCategory === "All"
-                ? "bg-primary text-primary-foreground"
-                : "bg-card text-foreground/80 hover:text-foreground border border-border/60"
-              }`}
+            className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[11px] font-medium transition-all ${
+              selectedCategory === "All"
+                ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                : "border-border/70 bg-card/50 text-muted-foreground hover:border-primary/30 hover:text-foreground"
+            }`}
           >
-            All Templates
+            All templates
           </button>
           {isLoading
             ? Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-6 w-24 rounded-sm bg-muted" />
-            ))
+                <Skeleton key={i} className="h-7 w-24 rounded-full" />
+              ))
             : dynamicCategories.map(({ name, count }) => (
-              <button
-                key={name}
-                onClick={() => setSelectedCategory(name)}
-                className={`text-[11px] px-3 py-1 rounded-sm font-medium border transition-all shadow-xs cursor-pointer ${selectedCategory === name
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-card text-foreground/80 hover:text-foreground border-border/60 hover:border-primary/40"
+                <button
+                  key={name}
+                  onClick={() => setSelectedCategory(name)}
+                  className={`cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all ${
+                    selectedCategory === name
+                      ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                      : "border-border/70 bg-card/50 text-muted-foreground hover:border-primary/30 hover:text-foreground"
                   }`}
-              >
-                {name}
-                <span className={`ml-1.5 font-normal ${selectedCategory === name ? "text-primary-foreground/70" : "text-muted-foreground/60"}`}>
-                  {count}
-                </span>
-              </button>
-            ))}
+                >
+                  {name}
+                  <span
+                    className={`ml-1.5 ${
+                      selectedCategory === name
+                        ? "text-primary-foreground/70"
+                        : "text-muted-foreground/60"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              ))}
         </div>
 
-        {/* Grid Container Matrix mapping either Skeletons or real API rows */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {isLoading ? (
-            // Shadcn Skeleton Cards Layout Frame
             Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-card border border-border/60 rounded-sm p-5 space-y-4 flex flex-col justify-between h-[160px]">
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <Skeleton className="h-3 w-16 bg-muted rounded-sm" />
-                    <Skeleton className="h-4 w-12 bg-muted rounded-sm" />
+              <div
+                key={i}
+                className="flex h-[180px] flex-col justify-between rounded-2xl border border-border/60 bg-card/40 p-5"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <Skeleton className="h-3 w-16 rounded" />
+                    <Skeleton className="h-4 w-12 rounded-full" />
                   </div>
-                  <Skeleton className="h-4 w-3/4 bg-muted rounded-sm" />
-                  <Skeleton className="h-3 w-full bg-muted rounded-sm" />
+                  <Skeleton className="h-4 w-3/4 rounded" />
+                  <Skeleton className="h-3 w-full rounded" />
+                  <Skeleton className="h-3 w-5/6 rounded" />
                 </div>
-                <div className="flex justify-between items-center pt-2 border-t border-border/40">
-                  <Skeleton className="h-3 w-14 bg-muted rounded-sm" />
-                  <Skeleton className="h-3 w-20 bg-muted rounded-sm" />
+                <div className="flex items-center justify-between border-t border-border/40 pt-3">
+                  <Skeleton className="h-3 w-14 rounded" />
+                  <Skeleton className="h-3 w-20 rounded" />
                 </div>
               </div>
             ))
           ) : filteredTemplates.length > 0 ? (
-            filteredTemplates.map((template) => (
+            filteredTemplates.map((template, index) => (
               <Link
                 key={template.id}
                 href={`/dashboard/generate?templateId=${template.id}`}
-                className="bg-card border border-border/60 rounded-sm p-5 flex flex-col justify-between transition-all duration-200 hover:border-primary/40 shadow-xs group cursor-pointer relative"
+                style={{ animationDelay: `${index * 55}ms` }}
+                className="group animate-page-in relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/60 bg-card/50 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-card/80 hover:shadow-[0_26px_60px_-38px_color-mix(in_oklch,var(--primary)_60%,transparent)]"
               >
-                <div className="flex flex-col h-full justify-between gap-5">
-                  <div>
-                    <div className="flex items-center justify-between mb-3.5">
-                      <span className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider">
-                        {template.category}
-                      </span>
-                      <Badge variant="outline" className="text-[9px] font-mono tracking-tight bg-muted/50 text-foreground px-1.5 py-0 rounded-sm">
-                        {template.type}
-                      </Badge>
-                    </div>
-                    <h3 className="font-sans font-semibold text-sm text-foreground mb-1.5 tracking-tight group-hover:text-primary transition-colors">
-                      {template.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
-                      {template.description}
-                    </p>
-                  </div>
+                <div className="pointer-events-none absolute -right-12 -top-12 size-28 rounded-full bg-primary/[0.06] blur-2xl transition-colors group-hover:bg-primary/[0.12]" />
 
-                  <div className="flex items-center justify-between pt-3 border-t border-border/50">
-                    <span className="text-[11px] font-mono text-muted-foreground/80">
-                      {template._count?.generationJobs ?? 0} uses
+                <div className="relative z-10">
+                  <div className="mb-3.5 flex items-center justify-between">
+                    <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                      <Layers className="size-3 text-primary/70" />
+                      {template.category}
                     </span>
-                    <span className="text-[11px] font-bold text-primary opacity-0 group-hover:opacity-100 transition-all transform translate-x-1 group-hover:translate-x-0 flex items-center gap-1">
-                      Use template <ArrowRight className="w-3 h-3" />
-                    </span>
+                    <Badge
+                      variant="outline"
+                      className="rounded-full border-border/60 bg-muted/40 px-2 py-0 font-mono text-[9px] tracking-tight"
+                    >
+                      {template.type}
+                    </Badge>
                   </div>
+                  <h3 className="text-sm font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
+                    {template.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                    {template.description}
+                  </p>
+                </div>
+
+                <div className="relative z-10 mt-5 flex items-center justify-between border-t border-border/50 pt-3.5">
+                  <span className="font-mono text-[11px] text-muted-foreground/80">
+                    {template._count?.generationJobs ?? 0} uses
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] font-semibold text-primary opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:translate-x-1">
+                    Use template <ArrowRight className="size-3" />
+                  </span>
                 </div>
               </Link>
             ))
           ) : (
-            // No results safe-fall back boundary block
-            <div className="col-span-1 sm:col-span-2 lg:col-span-3 text-center py-12 border border-dashed border-border rounded-sm bg-muted/10">
-              <p className="text-xs font-mono text-muted-foreground">
-                No active templates cataloged under this category filter selection.
+            <div className="col-span-1 rounded-2xl border border-dashed border-border/70 bg-muted/10 py-12 text-center sm:col-span-2 lg:col-span-3">
+              <p className="font-mono text-xs text-muted-foreground">
+                No active templates catalogued under this category.
               </p>
             </div>
           )}

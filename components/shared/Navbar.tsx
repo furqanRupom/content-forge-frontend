@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { motion, AnimatePresence, useScroll } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
 import {
   Moon,
@@ -38,11 +38,12 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Track scroll using Motion's optimized hook without traditional useEffect listeners
-  const { scrollY } = useScroll();
-  scrollY.on("change", (latest) => {
-    setScrolled(latest > 15);
-  });
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const { data: userInfo, isLoading } = useQuery({
     queryKey: ["auth-user"],
@@ -66,109 +67,140 @@ export default function Navbar() {
   const dashboardHref = getDynamicDashboardRoute();
 
   const productLinks = [
-    { label: "AI Generation", href: "#generation", icon: Sparkles, desc: "Create layout content in seconds" },
-    { label: "Templates", href: "/templates", icon: LayoutTemplate, desc: "500+ ready-made templates" },
-    { label: "Favorites", href: `${dashboardHref}/favorites`, icon: Star, desc: "Save your best outputs" },
-    { label: "Dashboard", href: dashboardHref, icon: BarChart3, desc: "Track performance & analytics" },
+    {
+      label: "AI Generation",
+      href: "/dashboard/generate",
+      icon: Sparkles,
+      desc: "A studio for every draft",
+    },
+    {
+      label: "Templates",
+      href: "/templates",
+      icon: LayoutTemplate,
+      desc: "500+ expert starting points",
+    },
+    {
+      label: "Favorites",
+      href: `${dashboardHref}/favorites`,
+      icon: Star,
+      desc: "Keep your best outputs close",
+    },
+    {
+      label: "Dashboard",
+      href: dashboardHref,
+      icon: BarChart3,
+      desc: "Track usage and history",
+    },
   ];
 
   return (
     <motion.header
-      initial={{ y: -80, opacity: 0 }}
+      initial={{ y: -64, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-colors duration-300 backdrop-blur-md",
-        scrolled
-          ? "py-2.5 bg-background/80 border-b border-border/40 shadow-sm"
-          : "py-4 bg-transparent"
-      )}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-x-0 top-0 z-50"
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        
-        {/* Left: Branding & Navigation Section */}
-        <div className="flex items-center gap-6">
-          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+      <nav
+        className={cn(
+          "mx-3 mt-3 flex max-w-7xl items-center justify-between gap-4 border px-4 py-2.5 transition-all duration-300 sm:mx-5 sm:px-5 xl:mx-auto",
+          "rounded-2xl",
+          scrolled
+            ? "border-border/70 bg-background/75 shadow-[0_18px_40px_-28px_color-mix(in_oklch,var(--foreground)_55%,transparent)] backdrop-blur-2xl supports-backdrop-filter:bg-background/60"
+            : "border-transparent bg-transparent",
+        )}
+      >
+        {/* Brand */}
+        <div className="flex items-center gap-2">
+          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
             <Logo />
           </motion.div>
-
-          {/* Desktop Navigation Links Container */}
-          <div className="hidden md:flex items-center gap-1">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <motion.button 
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground rounded-sm hover:bg-accent/50 transition-colors cursor-pointer outline-none"
-                >
-                  Product <ChevronDown className="w-3 h-3 opacity-70" />
-                </motion.button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent asChild>
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.96 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
-                  className="bg-popover border-border/60 w-[400px] p-2 grid grid-cols-2 gap-1 shadow-lg rounded-sm"
-                >
-                  {productLinks.map(({ label, href, icon: Icon, desc }) => (
-                    <DropdownMenuItem key={label} asChild>
-                      <Link href={href} className="flex gap-3 p-2 rounded-sm hover:bg-accent transition-colors cursor-pointer group/item">
-                        <div className="p-2 rounded-sm bg-primary/10 text-primary group-hover/item:bg-primary/20 transition-colors h-fit">
-                          <Icon className="w-3.5 h-3.5" />
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-foreground">{label}</div>
-                          <div className="text-[10px] text-muted-foreground mt-0.5 leading-normal">{desc}</div>
-                        </div>
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </motion.div>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {staticLinks.map(({ label, href }) => (
-              <Link key={label} href={href}>
-                <motion.span 
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="inline-block px-3 py-1.5 text-xs font-bold text-muted-foreground hover:text-foreground rounded-sm hover:bg-accent/50 transition-colors"
-                >
-                  {label}
-                </motion.span>
-              </Link>
-            ))}
-          </div>
         </div>
 
-        {/* Right Action Menu Group */}
-        <div className="hidden md:flex items-center gap-2">
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-              className="rounded-sm w-8 h-8 text-muted-foreground hover:text-foreground hover:bg-accent/50"
-              aria-label="Toggle layout theme"
+        {/* Desktop nav */}
+        <div className="hidden items-center gap-1 md:flex">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button className="group inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:bg-muted/50 hover:text-foreground data-[state=open]:bg-muted/60 data-[state=open]:text-foreground">
+                Product
+                <ChevronDown className="size-3.5 opacity-70 transition-transform group-data-[state=open]:rotate-180" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="start"
+              sideOffset={10}
+              className="w-[420px] p-2"
             >
-              {resolvedTheme === "dark" ? (
-                <Sun className="w-3.5 h-3.5" />
-              ) : (
-                <Moon className="w-3.5 h-3.5" />
-              )}
-            </Button>
-          </motion.div>
+              <div className="grid grid-cols-2 gap-1">
+                {productLinks.map(({ label, href, icon: Icon, desc }) => (
+                  <DropdownMenuItem key={label} asChild>
+                    <Link
+                      href={href}
+                      className="group/item flex items-start gap-3 rounded-xl p-3"
+                    >
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/10 text-primary transition-colors group-hover/item:bg-primary/15">
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[13px] font-semibold text-foreground">
+                          {label}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+                          {desc}
+                        </span>
+                      </span>
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </div>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
-          <AnimatePresence mode="wait">
+          {staticLinks.map(({ label, href }) => (
+            <Link
+              key={label}
+              href={href}
+              className="rounded-lg px-3 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+
+        {/* Actions */}
+        <div className="hidden items-center gap-1.5 md:flex">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            className="rounded-full text-muted-foreground hover:text-foreground"
+            aria-label="Toggle theme"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={resolvedTheme}
+                initial={{ rotate: -40, opacity: 0, scale: 0.6 }}
+                animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                exit={{ rotate: 40, opacity: 0, scale: 0.6 }}
+                transition={{ duration: 0.2 }}
+                className="flex"
+              >
+                {resolvedTheme === "dark" ? (
+                  <Sun className="size-4" />
+                ) : (
+                  <Moon className="size-4" />
+                )}
+              </motion.span>
+            </AnimatePresence>
+          </Button>
+
+          <AnimatePresence mode="wait" initial={false}>
             {!isLoading && userInfo ? (
               <motion.div
                 key="user-dropdown"
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.2 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.18 }}
               >
                 <UserDropdown userInfo={userInfo} />
               </motion.div>
@@ -178,57 +210,57 @@ export default function Navbar() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="flex items-center gap-2"
+                className="flex items-center gap-1.5"
               >
                 <Link href="/login">
-                  <Button variant="ghost" size="sm" className="rounded-sm cursor-pointer h-8 px-3 text-xs font-bold text-muted-foreground hover:text-foreground">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-9 px-3 text-[13px] font-medium text-muted-foreground hover:text-foreground"
+                  >
                     Sign in
                   </Button>
                 </Link>
-
                 <Link href="/register">
-                  <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
-                    <Button size="sm" className="bg-primary cursor-pointer text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3.5 font-bold rounded-sm shadow-sm">
-                      Get Started
-                    </Button>
-                  </motion.div>
+                  <Button size="sm" className="h-9 px-4 text-[13px] font-semibold">
+                    Start free
+                  </Button>
                 </Link>
               </motion.div>
             ) : (
-              <motion.div
-                key="skeleton"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="h-8 w-8 rounded-sm bg-muted/20 border border-border/40 animate-pulse"
-              />
+              <div className="size-9 animate-pulse rounded-full border border-border/50 bg-muted/40" />
             )}
           </AnimatePresence>
         </div>
 
-        {/* Mobile View Navigation Controls */}
-        <div className="flex md:hidden items-center gap-1">
-          <Button 
-            variant="ghost" 
-            size="icon" 
+        {/* Mobile controls */}
+        <div className="flex items-center gap-1 md:hidden">
+          <Button
+            variant="ghost"
+            size="icon-sm"
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            className="rounded-sm w-8 h-8 text-muted-foreground hover:text-foreground" 
+            className="rounded-full text-muted-foreground"
             aria-label="Toggle theme"
           >
-            {resolvedTheme === "dark" ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            {resolvedTheme === "dark" ? (
+              <Sun className="size-4" />
+            ) : (
+              <Moon className="size-4" />
+            )}
           </Button>
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="rounded-sm w-8 h-8 text-muted-foreground hover:text-foreground" 
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="rounded-full text-muted-foreground"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </Button>
         </div>
       </nav>
 
-      {/* Mobile Context Drawer Menu with Motion Animation */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -236,67 +268,87 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden bg-background/95 border-b border-border/40 shadow-md backdrop-blur-md"
+            className="mx-3 overflow-hidden rounded-2xl border border-border/70 bg-background/95 shadow-2xl backdrop-blur-2xl md:hidden"
           >
-            <div className="px-4 py-3 space-y-1 mt-1">
+            <div className="space-y-1 p-3">
               {productLinks.map(({ label, href, icon: Icon }, index) => (
                 <motion.div
                   key={label}
-                  initial={{ x: -12, opacity: 0 }}
+                  initial={{ x: -10, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: index * 0.04, duration: 0.2 }}
                 >
-                  <Link 
+                  <Link
                     href={href}
-                    className="flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-accent transition-colors"
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-muted/60"
                     onClick={() => setMobileOpen(false)}
                   >
-                    <Icon className="w-4 h-4 text-primary" />
-                    <span className="text-xs font-bold text-foreground">{label}</span>
-                  </Link>
-                </motion.div>
-              ))}
-              
-              {staticLinks.map(({ label, href }, index) => (
-                <motion.div
-                  key={label}
-                  initial={{ x: -12, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: (productLinks.length + index) * 0.04, duration: 0.2 }}
-                >
-                  <Link 
-                    href={href}
-                    className="flex items-center gap-3 px-3 py-2 rounded-sm hover:bg-accent transition-colors"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    <span className="text-xs font-bold text-foreground pl-7">{label}</span>
+                    <Icon className="size-4 text-primary" />
+                    <span className="text-[13px] font-medium text-foreground">
+                      {label}
+                    </span>
                   </Link>
                 </motion.div>
               ))}
 
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="border-t border-border/60 pt-3 mt-2 flex flex-col gap-2"
-              >
+              <div className="my-2 h-px bg-border/60" />
+
+              {staticLinks.map(({ label, href }, index) => (
+                <motion.div
+                  key={label}
+                  initial={{ x: -10, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{
+                    delay: (productLinks.length + index) * 0.04,
+                    duration: 0.2,
+                  }}
+                >
+                  <Link
+                    href={href}
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-muted/60"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <span className="text-[13px] font-medium text-foreground">
+                      {label}
+                    </span>
+                  </Link>
+                </motion.div>
+              ))}
+
+              <div className="mt-2 flex flex-col gap-2 border-t border-border/60 pt-3">
                 {!isLoading && userInfo ? (
-                  <Link href={dashboardHref} className="w-full" onClick={() => setMobileOpen(false)}>
-                    <Button variant="outline" className="w-full text-xs h-9 rounded-sm font-bold border-border/60">
-                      Go to Dashboard ({userInfo.role.toLowerCase()})
+                  <Link
+                    href={dashboardHref}
+                    className="w-full"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <Button variant="outline" className="h-10 w-full font-semibold">
+                      Go to dashboard
                     </Button>
                   </Link>
                 ) : !isLoading ? (
-                  <div className="flex items-center justify-between gap-2 w-full">
-                    <Link href="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
-                      <Button variant="ghost" className="w-full text-xs h-8 rounded-sm justify-center font-bold">Sign in</Button>
+                  <div className="flex w-full items-center gap-2">
+                    <Link
+                      href="/login"
+                      className="flex-1"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <Button variant="ghost" className="h-10 w-full justify-center">
+                        Sign in
+                      </Button>
                     </Link>
-                    <Link href="/register" className="flex-1" onClick={() => setMobileOpen(false)}>
-                      <Button className="w-full text-xs h-8 rounded-sm justify-center font-bold bg-primary text-primary-foreground">Get Started</Button>
+                    <Link
+                      href="/register"
+                      className="flex-1"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <Button className="h-10 w-full justify-center font-semibold">
+                        Start free
+                      </Button>
                     </Link>
                   </div>
                 ) : null}
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         )}

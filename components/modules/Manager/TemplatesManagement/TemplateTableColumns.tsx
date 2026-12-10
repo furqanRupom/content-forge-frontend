@@ -38,7 +38,7 @@ export const templateTableColumns: ColumnDef<ITemplate>[] = [
         accessorKey: "type",
         header: "Type",
         cell: ({ row }) => (
-            <Badge variant="outline" className="font-mono text-[11px]">
+            <Badge variant="outline" className="rounded-full font-mono text-[10px]">
                 {row.original.type}
             </Badge>
         ),
@@ -48,7 +48,7 @@ export const templateTableColumns: ColumnDef<ITemplate>[] = [
         accessorKey: "isActive",
         header: "Status",
         cell: ({ row }) => (
-            <Badge variant={getStatusVariant(row.original.isActive)}>
+            <Badge variant={getStatusVariant(row.original.isActive)} className="rounded-full text-[10px]">
                 {row.original.isActive ? "Active" : "Inactive"}
             </Badge>
         ),

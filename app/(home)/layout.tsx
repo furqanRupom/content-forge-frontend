@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main>
+    <main className="relative min-h-screen">
       <Navbar />
       {children}
       <Footer />

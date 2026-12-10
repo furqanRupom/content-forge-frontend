@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { IGenerationJobPayload } from "@/types/generation.types"
 import { ColumnDef } from "@tanstack/react-table"
 import Link from "next/link"
-import { MoreHorizontal, Eye, Trash2 } from "lucide-react"
+import { MoreHorizontal, Eye } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
     DropdownMenu,
@@ -116,10 +116,8 @@ export const generationTableColumns: ColumnDef<IGenerationJobPayload>[] = [
     {
         id: "actions-2",
         header: "Actions",
-        cell: ({ row, table }) => {
+        cell: ({ row }) => {
             const job = row.original
-            // Pull the handlers out of your custom table actions meta mapping object
-            const meta = table.options.meta as any
 
             return (
                 <DropdownMenu>

@@ -5,88 +5,103 @@ import AddNewTemplateForm from "@/components/modules/Manager/TemplatesManagement
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Add Template - ContentForge AI",
-    description: "Manager dashboard page to orchestrate and bootstrap new system generation models."
+  title: "Add Template",
+  description: "Manager dashboard page to orchestrate and bootstrap new system generation models.",
 };
 
 export default function ManagerDashboardPage() {
-    return (
-        <main className="flex-1 space-y-6 p-8 pt-6 max-w-7xl mx-auto">
-            {/* Top Navigation Row */}
-            <div className="flex items-center justify-between">
-                <Link
-                    href="/manager/dashboard/manage-templates"
-                    className={buttonVariants({ variant: "ghost", size: "sm" })}
-                >
-                    <ArrowLeft className="mr-2 h-4 w-4" />
-                    Back to Templates Matrix
-                </Link>
+  return (
+    <main className="animate-page-in mx-auto max-w-7xl space-y-6">
+      <div className="flex items-center justify-between">
+        <Link
+          href="/manager/dashboard/manage-templates"
+          className={buttonVariants({ variant: "ghost", size: "sm" })}
+        >
+          <ArrowLeft className="mr-2 size-4" />
+          Back to templates
+        </Link>
+      </div>
+
+      {/* Header */}
+      <div className="flex flex-col justify-between gap-2 border-b border-border/50 pb-4 md:flex-row md:items-end">
+        <div className="space-y-1.5">
+          <span className="eyebrow">
+            <Sparkles className="size-3" />
+            Provisioning
+          </span>
+          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl">
+            Template <span className="font-serif italic text-primary">console</span>
+          </h1>
+          <p className="text-[13px] text-muted-foreground">
+            Configure, tokenize, and wire new layout schemas into the system pipeline.
+          </p>
+        </div>
+      </div>
+
+      {/* Split layout */}
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+        <div className="space-y-4 lg:col-span-2">
+          <AddNewTemplateForm />
+        </div>
+
+        <div className="space-y-6 lg:sticky lg:top-6">
+          <div className="space-y-4 rounded-2xl border border-border/60 bg-card/50 p-5 backdrop-blur-xl">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Sparkles className="size-4 text-primary" />
+              Blueprint architecture rules
+            </h3>
+
+            <div className="space-y-3 text-xs leading-relaxed text-muted-foreground">
+              <div className="flex gap-3">
+                <Sliders className="mt-0.5 size-5 shrink-0 text-muted-foreground/70" />
+                <p>
+                  <strong className="mb-0.5 block font-semibold text-foreground">
+                    Unique key constraint
+                  </strong>
+                  Ensure keys use alphanumeric lowercase naming delimited by hyphens
+                  (e.g., <code className="rounded bg-muted px-1 py-0.5 font-mono text-primary">mkt-seo-landing</code>)
+                  to prevent runtime parsing conflicts.
+                </p>
+              </div>
+
+              <div className="flex gap-3">
+                <ShieldCheck className="mt-0.5 size-5 shrink-0 text-muted-foreground/70" />
+                <p>
+                  <strong className="mb-0.5 block font-semibold text-foreground">
+                    Prompt engineering hints
+                  </strong>
+                  The context parameters outlined here appear directly within user
+                  injection views to guide structure processing before passing into
+                  the LLM context pool.
+                </p>
+              </div>
             </div>
 
-            {/* Content Architecture Header */}
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-2 pb-4 border-b border-zinc-200 dark:border-zinc-800">
-                <div>
-                    <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-                        Template Provisioning Console
-                    </h1>
-                    <p className="text-sm text-muted-foreground mt-1">
-                        Configure, tokenize, and wire new layout schemas into the system pipeline.
-                    </p>
-                </div>
+            <hr className="border-border/50" />
+
+            <div>
+              <span className="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                System capabilities
+              </span>
+              <div className="flex max-h-[160px] flex-wrap gap-1.5 overflow-y-auto pr-1 text-[11px]">
+                {[
+                  "Social Copy",
+                  "Blogging",
+                  "SEO Structs",
+                  "Technical Docs",
+                  "Ecommerce",
+                  "Developer Semantics",
+                  "Support Templates",
+                ].map((cap) => (
+                  <span key={cap} className="rounded-md bg-muted/60 px-2 py-0.5 font-mono text-muted-foreground">
+                    {cap}
+                  </span>
+                ))}
+              </div>
             </div>
-
-            {/* Split Screen Layout Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                {/* Form Processing Center (Takes 2 columns) */}
-                <div className="lg:col-span-2 space-y-4">
-                    <AddNewTemplateForm />
-                </div>
-
-                {/* Meta System Guidelines Sidebar (Takes 1 column) */}
-                <div className="space-y-6 lg:sticky lg:top-6">
-                    <div className="rounded-xl border bg-card text-card-foreground p-5 shadow-sm space-y-4">
-                        <h3 className="font-semibold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-                            <Sparkles className="h-4 w-4 text-teal-600" />
-                            Blueprint Architecture Rules
-                        </h3>
-
-                        <div className="space-y-3 text-xs text-muted-foreground leading-relaxed">
-                            <div className="flex gap-3">
-                                <Sliders className="h-5 w-5 text-zinc-400 shrink-0 mt-0.5" />
-                                <p>
-                                    <strong className="text-zinc-700 dark:text-zinc-300 block">Unique Key Constraint</strong>
-                                    Ensure keys utilize alphanumeric lowercase naming schemas delimited by hyphens (e.g., <code className="bg-muted px-1 py-0.5 rounded text-teal-600">mkt-seo-landing</code>) to prevent runtime parsing conflicts.
-                                </p>
-                            </div>
-
-                            <div className="flex gap-3">
-                                <ShieldCheck className="h-5 w-5 text-zinc-400 shrink-0 mt-0.5" />
-                                <p>
-                                    <strong className="text-zinc-700 dark:text-zinc-300 block">Prompt Engineering Hints</strong>
-                                    The context parameters outlined here appear directly within user injection views to guide structure processing before passing down into the LLM context pool.
-                                </p>
-                            </div>
-                        </div>
-
-                        <hr className="border-zinc-100 dark:border-zinc-800" />
-
-                        <div>
-                            <span className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase block mb-2">
-                                System Capabilities Overview
-                            </span>
-                            <div className="flex flex-wrap gap-1.5 max-h-[160px] overflow-y-auto pr-1 text-[11px] font-mono scrollbar-thin">
-                                <span className="px-2 py-0.5 bg-muted rounded">Social Copy</span>
-                                <span className="px-2 py-0.5 bg-muted rounded">Blogging Tools</span>
-                                <span className="px-2 py-0.5 bg-muted rounded">SEO Structs</span>
-                                <span className="px-2 py-0.5 bg-muted rounded">Technical Docs</span>
-                                <span className="px-2 py-0.5 bg-muted rounded">Ecommerce Variants</span>
-                                <span className="px-2 py-0.5 bg-muted rounded">Developer Semantics</span>
-                                <span className="px-2 py-0.5 bg-muted rounded">Support Templates</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
-    );
+          </div>
+        </div>
+      </div>
+    </main>
+  );
 }

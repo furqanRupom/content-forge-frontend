@@ -1,6 +1,5 @@
 "use client"
 
-
 import { DeleteTemplateAction } from "@/app/(dashboard)/manager/dashboard/manage-templates/_action"
 import {
     AlertDialog,
@@ -15,6 +14,7 @@ import {
 import { ITemplate } from "@/types/template.types"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
+import { AlertTriangle } from "lucide-react"
 import { toast } from "sonner"
 
 interface Props {
@@ -62,36 +62,43 @@ export default function DeleteTemplateDialog({
 
             await queryClient.invalidateQueries({ queryKey: ["templates"] })
             router.refresh()
-        } catch (err: any) {
-            toast.error(err?.message || "Something went wrong during deletion execution steps")
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Something went wrong during deletion execution steps")
         }
     }
 
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
-            <AlertDialogContent>
+            <AlertDialogContent className="max-w-lg">
                 <AlertDialogHeader>
-                    <AlertDialogTitle>Purge Engine Template Configuration Mapping?</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        Are you completely sure you want to permanently delete {getTemplateLabel(template)}?
-                        Any current background processes relying on this unique context pattern might fall back to error metrics.
+                    <div className="mb-2 flex size-10 items-center justify-center rounded-xl border border-destructive/20 bg-destructive/10 text-destructive">
+                        <AlertTriangle className="size-5" />
+                    </div>
+                    <AlertDialogTitle className="text-base font-semibold tracking-tight">
+                        Purge engine template configuration mapping?
+                    </AlertDialogTitle>
+                    <AlertDialogDescription className="text-xs leading-relaxed">
+                        Are you sure you want to permanently delete{" "}
+                        <span className="font-semibold text-foreground">{getTemplateLabel(template)}</span>?
+                        Any current background processes relying on this unique context pattern
+                        might fall back to error metrics.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
 
                 <AlertDialogFooter>
                     <AlertDialogCancel disabled={isPending}>
-                        Abort Step
+                        Abort step
                     </AlertDialogCancel>
 
                     <AlertDialogAction
                         variant="destructive"
                         disabled={isPending}
-                        onClick={(e: any) => {
+                        onClick={(e) => {
                             e.preventDefault()
                             void handleDelete()
                         }}
                     >
-                        {isPending ? "Purging Record Matrix..." : "Confirm Purge"}
+                        {isPending ? "Purging record…" : "Confirm purge"}
                     </AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>

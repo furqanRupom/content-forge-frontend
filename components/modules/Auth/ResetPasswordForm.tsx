@@ -114,7 +114,7 @@ export default function ResetPasswordForm() {
       >
         {(field) => (
           <div className="space-y-5 text-center">
-            <Label className="text-xs font-bold tracking-tight text-foreground block text-left mb-1">
+            <Label className="mb-2 block text-left text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               Verification Code
             </Label>
             <div className="flex justify-between gap-2">
@@ -129,7 +129,7 @@ export default function ResetPasswordForm() {
                   onChange={(e) => handleOtpChange(e.target, idx, field)}
                   onKeyDown={(e) => handleOtpKeyDown(e, idx)}
                   required
-                  className="w-12 h-12 text-center font-sans font-bold text-lg rounded-sm bg-muted/20 border border-border/60 focus:border-primary focus:ring-1 focus:ring-primary/40 outline-none transition-colors disabled:opacity-50"
+                  className="size-12 rounded-xl border border-input/80 bg-background/40 text-center font-mono text-lg font-bold outline-none transition-all focus:border-primary/70 focus:ring-3 focus:ring-primary/20 disabled:opacity-50"
                 />
               ))}
             </div>
@@ -156,14 +156,14 @@ export default function ResetPasswordForm() {
                 label="New password"
                 type={showPass ? "text" : "password"}
                 placeholder="Min. 8 characters"
-                className="h-10 rounded-sm bg-muted/20 border-border/60 text-xs focus-visible:ring-1 focus-visible:ring-primary/40 transition-colors"
+                className="h-10 rounded-xl bg-background/40 text-[13px]"
                 append={
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
                     onClick={() => setShowPass((prev) => !prev)}
-                    className="h-8 w-8 text-muted-foreground hover:text-foreground cursor-pointer mr-1"
+                    className="mr-1 size-8 text-muted-foreground hover:text-foreground"
                   >
                     {showPass ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </Button>
@@ -182,7 +182,7 @@ export default function ResetPasswordForm() {
                 label="Confirm new password"
                 type="password"
                 placeholder="Re-enter password"
-                className="h-10 rounded-sm bg-muted/20 border-border/60 text-xs focus-visible:ring-1 focus-visible:ring-primary/40 transition-colors"
+                className="h-10 rounded-xl bg-background/40 text-[13px]"
               />
             </div>
           )}
@@ -191,7 +191,7 @@ export default function ResetPasswordForm() {
 
       {/* Error Output Portal */}
       {(serverError || form.state.errors.length > 0) && (
-        <Alert variant="destructive" className="p-3  rounded-sm bg-destructive/10 text-destructive border-destructive/20">
+        <Alert variant="destructive" className="rounded-xl border-destructive/20 bg-destructive/10 p-3">
           <AlertDescription className="text-xs font-semibold leading-tight">
             {serverError || form.state.errors.join(", ")}
           </AlertDescription>
@@ -205,7 +205,7 @@ export default function ResetPasswordForm() {
             isPending={isSubmitting || isPending}
             pendingLabel="Updating authorization records..."
             disabled={!canSubmit || code.some((val) => val === "")}
-            className="w-full h-10 rounded-sm text-xs  font-bold flex items-center justify-center gap-1.5 shadow-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-60 cursor-pointer mt-12"
+            className="mt-2 flex h-10 w-full items-center justify-center gap-1.5 text-[13px] font-semibold"
           >
             <span>Update Password</span>
             <ArrowRight className="w-3.5 h-3.5" />

@@ -5,7 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PaginationMeta } from "@/types/api.types";
 import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, PaginationState, SortingState, useReactTable } from "@tanstack/react-table";
-import { ArrowDown, ArrowUp, ArrowUpDown, MoreHorizontal, Eye, Pencil, Trash2, ArrowRightLeft, CheckCircle2, XCircle, MessageSquare } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, MoreHorizontal, Eye, Pencil, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import DataTableFilters, {
     DataTableFilterConfig,
@@ -153,10 +153,10 @@ const DataTable = <TData,>({ data = [] as TData[], columns, actions, toolbarActi
     return (
         <div className="relative">
             {showLoadingOverlay && (
-                <div className="absolute inset-0 bg-background/50 backdrop-blur-sm z-10 flex items-center justify-center">
+                <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-background/60 backdrop-blur-sm">
                     <div className="flex items-center gap-2">
-                        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-                        <span className="text-sm text-muted-foreground">Loading...</span>
+                        <div className="size-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                        <span className="text-xs text-muted-foreground">Loading…</span>
                     </div>
                 </div>
             )}
@@ -190,7 +190,7 @@ const DataTable = <TData,>({ data = [] as TData[], columns, actions, toolbarActi
                 </div>
             )}
 
-            <div className="rounded-lg border">
+            <div className="overflow-hidden rounded-2xl border border-border/60 bg-card/40 backdrop-blur-xl">
                 <Table>
                     <TableHeader>
                         {table.getHeaderGroups().map((hg) => (

@@ -359,8 +359,8 @@ const DataTableFilters = ({
                     const filterValue = values[filter.id];
                     const activeCount = getFilterActiveCount(filter, filterValue);
                     const triggerClass = cn(
-                        "h-9",
-                        activeCount > 0 && "border-primary text-primary",
+                        "h-9 rounded-full text-xs",
+                        activeCount > 0 && "border-primary bg-primary/5 text-primary",
                     );
 
                     return (
@@ -376,7 +376,7 @@ const DataTableFilters = ({
                                 </Button>
                             </PopoverTrigger>
 
-                            <PopoverContent align="start" className="w-80">
+                            <PopoverContent align="start" className="w-80 rounded-xl">
                                 <div className="mb-3 flex items-center justify-between">
                                     <h3 className="text-sm font-semibold">{filter.label}</h3>
                                 </div>
