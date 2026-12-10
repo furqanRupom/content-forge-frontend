@@ -347,7 +347,7 @@ export default function GenerateContentPage() {
   }
 
   return (
-    <div className="glass-surface flex h-[calc(100dvh-10.5rem)] min-h-[640px] flex-col overflow-hidden rounded-2xl border-border/70">
+    <div className="glass-surface flex h-full min-h-[min(72dvh,760px)] flex-col overflow-hidden rounded-2xl border-border/70">
       {/* Topbar */}
       <div className="relative flex shrink-0 items-center justify-between border-b border-border/60 bg-card/40 px-4 py-3.5 backdrop-blur-xl sm:px-6">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
