@@ -11,7 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { ILoginPayload, loginZodSchema } from "@/zod/auth.validation";
 import { useForm } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
-import { Eye, EyeOff, ArrowRight, Sparkles, UserCog, User } from "lucide-react";
+import { Eye, EyeOff, ArrowRight, UserCog, User } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -123,25 +123,6 @@ const LoginForm = ({ redirectPath }: LoginFormProps) => {
             ))}
           </div>
 
-          <figure className="glass-soft mt-8 max-w-md rounded-2xl p-5">
-            <blockquote className="text-[13px] leading-relaxed text-foreground/85">
-              I wrote an entire email sequence in 20 minutes. ContentForge is
-              the tool I wish I had three years ago.
-            </blockquote>
-            <figcaption className="mt-4 flex items-center gap-2.5">
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
-                JK
-              </span>
-              <span>
-                <span className="block text-xs font-semibold text-foreground">
-                  Jamie Kim
-                </span>
-                <span className="block text-[10px] text-muted-foreground">
-                  Content Strategist
-                </span>
-              </span>
-            </figcaption>
-          </figure>
         </div>
 
         {/* Form panel */}
@@ -298,10 +279,6 @@ const LoginForm = ({ redirectPath }: LoginFormProps) => {
             </Link>
           </p>
 
-          <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground/70">
-            <Sparkles className="size-3 text-primary/60" />
-            Free while ContentForge is in beta
-          </p>
         </div>
       </div>
     </main>
