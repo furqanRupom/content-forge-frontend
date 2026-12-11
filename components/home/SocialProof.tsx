@@ -18,6 +18,7 @@ const testimonials = [
     role: "Head of Marketing",
     company: "Vesper Labs",
     avatar: "SC",
+    image: "https://images.pexels.com/photos/8727530/pexels-photo-8727530.jpeg",
   },
   {
     quote:
@@ -26,6 +27,7 @@ const testimonials = [
     role: "Freelance Copywriter",
     company: "Independent",
     avatar: "MR",
+    image: "https://images.pexels.com/photos/5906433/pexels-photo-5906433.jpeg",
   },
   {
     quote:
@@ -34,6 +36,7 @@ const testimonials = [
     role: "Founder",
     company: "Bloom Commerce",
     avatar: "PN",
+    image: "https://images.pexels.com/photos/3763188/pexels-photo-3763188.jpeg",
   },
 ];
 
@@ -79,9 +82,12 @@ export default function SocialProofSection() {
                 </blockquote>
 
                 <figcaption className="flex items-center gap-3 border-t border-border/60 pt-4">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold tracking-wider text-primary-foreground shadow-sm">
-                    {t.avatar}
-                  </div>
+                  <img
+                    src={t.image}
+                    alt={t.author}
+                    loading="lazy"
+                    className="size-10 shrink-0 rounded-full border border-border/60 object-cover shadow-sm ring-1 ring-background"
+                  />
                   <div>
                     <div className="text-[13px] font-semibold tracking-tight text-foreground">
                       {t.author}
