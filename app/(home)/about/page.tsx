@@ -41,21 +41,24 @@ const team = [
     name: "Alex Morgan",
     role: "Co-founder & CEO",
     avatar: "AM",
-    image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400",
+    image:
+      "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop&crop=face",
     bio: "Former head of content at three Series B startups. Spent eight years writing copy before building tools to do it better.",
   },
   {
     name: "Riya Patel",
     role: "Co-founder & CTO",
     avatar: "RP",
-    image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400",
+    image:
+      "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop&crop=face",
     bio: "ML engineer who built recommendation systems at scale. Obsessed with making AI outputs feel human.",
   },
   {
     name: "Leo Strauss",
     role: "Head of Design",
     avatar: "LS",
-    image: "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400",
+    image:
+      "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop&crop=face",
     bio: "Product designer with a background in editorial. Believes great tools get out of the writer's way.",
   },
 ];
@@ -122,7 +125,10 @@ export default function AboutPage() {
                     src={member.image}
                     alt={member.name}
                     loading="lazy"
-                    className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                    decoding="async"
+                    width={96}
+                    height={96}
+                    className="size-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </div>
                 <h3 className="text-sm font-semibold tracking-tight text-foreground">{member.name}</h3>
