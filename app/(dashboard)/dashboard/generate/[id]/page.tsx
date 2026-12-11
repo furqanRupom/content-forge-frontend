@@ -14,6 +14,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import MarkdownContent from "@/components/shared/MarkdownContent";
 
 export const metadata: Metadata = {
   title: "Generation Details",
@@ -126,11 +127,9 @@ const GenerationDetailsPage = async ({ params }: IGenerationDetailsProps) => {
 
             <div className="p-5">
               {outputText ? (
-                <article className="prose prose-sm max-w-none dark:prose-invert">
-                  <pre className="whitespace-pre-wrap border-none bg-transparent p-0 font-sans text-xs leading-relaxed text-foreground">
-                    {outputText}
-                  </pre>
-                </article>
+                <div className="max-h-[70vh] overflow-y-auto pr-1">
+                  <MarkdownContent content={outputText} />
+                </div>
               ) : (
                 <div className="space-y-2 py-12 text-center">
                   <AlertTriangle className="mx-auto size-6 text-muted-foreground opacity-40" />

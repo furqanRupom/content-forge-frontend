@@ -33,6 +33,7 @@ import { getAllTemplates } from "@/services/template.service";
 import { IGenerationSuccessPayload } from "@/types/generation.types";
 import { ICreateGenerationPayload } from "@/zod/generation.validation";
 import { ITemplate } from "@/types/template.types";
+import MarkdownContent from "@/components/shared/MarkdownContent";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const TONES = ["Professional", "Casual", "Formal", "Friendly", "Persuasive", "Playful", "Urgent", "Creative"];
@@ -153,10 +154,8 @@ function OutputCard({
         </div>
       </div>
 
-      <div className="px-4 py-4">
-        <pre className="whitespace-pre-wrap font-mono text-[13px] leading-relaxed text-foreground">
-          {text}
-        </pre>
+      <div className="max-h-[520px] overflow-y-auto px-4 py-4">
+        <MarkdownContent content={text} />
       </div>
 
       <div className="flex flex-wrap items-center gap-4 border-t border-border/60 bg-muted/15 px-4 py-2.5">
