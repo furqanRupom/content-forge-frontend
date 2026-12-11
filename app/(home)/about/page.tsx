@@ -41,18 +41,21 @@ const team = [
     name: "Alex Morgan",
     role: "Co-founder & CEO",
     avatar: "AM",
+    image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=400",
     bio: "Former head of content at three Series B startups. Spent eight years writing copy before building tools to do it better.",
   },
   {
     name: "Riya Patel",
     role: "Co-founder & CTO",
     avatar: "RP",
+    image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400",
     bio: "ML engineer who built recommendation systems at scale. Obsessed with making AI outputs feel human.",
   },
   {
     name: "Leo Strauss",
     role: "Head of Design",
     avatar: "LS",
+    image: "https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=400",
     bio: "Product designer with a background in editorial. Believes great tools get out of the writer's way.",
   },
 ];
@@ -114,8 +117,13 @@ export default function AboutPage() {
           {team.map((member) => (
             <RevealItem key={member.name}>
               <div className="group h-full rounded-2xl border border-border/60 bg-card/50 p-6 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:bg-card/75">
-                <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary text-sm font-bold tracking-wider text-primary-foreground shadow-[0_16px_30px_-18px_color-mix(in_oklch,var(--primary)_80%,transparent)]">
-                  {member.avatar}
+                <div className="mx-auto mb-4 size-16 overflow-hidden rounded-2xl border border-border/60 shadow-[0_16px_30px_-18px_color-mix(in_oklch,var(--primary)_80%,transparent)] ring-1 ring-background">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    loading="lazy"
+                    className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
                 </div>
                 <h3 className="text-sm font-semibold tracking-tight text-foreground">{member.name}</h3>
                 <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
