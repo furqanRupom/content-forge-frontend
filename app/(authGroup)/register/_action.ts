@@ -40,17 +40,21 @@ export const RegisterAction = async (payload: IRegisterPayload, redirectPath?: s
      
 
     } catch (error: any) {
-        console.log(error, "error");
-        // if (error && typeof error === "object" && "digest" in error && typeof error.digest === "string" && error.digest.startsWith("NEXT_REDIRECT")) {
-        //     throw error;
-        // }
+        // Next.js redirect() throws internally; rethrow so the navigation can complete.
+        if (
+            error &&
+            typeof error === "object" &&
+            "digest" in error &&
+            typeof (error as { digest?: unknown }).digest === "string" &&
+            (error as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+        ) {
+            throw error;
+        }
 
-        // if (error && error.response && error.response.data.message === "Email not verified") {
-        //     redirect(`/verify-email?email=${payload.email}`);
-        // }
+        console.log(error, "error");
         return {
             success: false,
-            message: `registration failed: ${error.message}`,
+            message: error?.message || "Registration failed. Please try again.",
         }
     }
 }

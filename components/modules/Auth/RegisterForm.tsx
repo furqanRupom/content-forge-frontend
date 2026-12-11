@@ -30,24 +30,6 @@ const RegisterForm = () => {
 
   const { mutateAsync, isPending } = useMutation({
     mutationFn: (payload: IRegisterPayload) => RegisterAction(payload),
-    onSuccess: (result: any) => {
-      if (result?.success) {
-        console.log(result.data);
-        toast.success("Account created successfully! Welcome to ContentForge.");
-      } else {
-        router.push(`/verify-email?email=${email}`);
-        toast.success("Account created! Please verify your email.");
-      }
-    },
-    onError: (error: any) => {
-      if (error?.message == "NEXT_REDIRECT") {
-        toast.success("Account created successfully. Verify your email");
-        router.push(`/verify-email?email=${email}`);
-        return;
-      }
-      console.error(`Registration error: ${error.message}`);
-      toast.error(error?.message || "Something went wrong. Please try again.");
-    },
   });
 
   const form = useForm({
@@ -62,13 +44,18 @@ const RegisterForm = () => {
       try {
         const result = (await mutateAsync(value)) as any;
 
-        if (!result.success) {
+        if (result?.success === false) {
           setServerError(result.message || "Registration failed");
           return;
         }
+        // Successful registration is handled by a server redirect in the action.
       } catch (error: any) {
-        console.error(`Registration error: ${error.message}`);
-        setServerError(`Registration failed: ${error.message}`);
+        // Next.js redirect throws a NEXT_REDIRECT digest; let navigation proceed.
+        if (typeof error?.digest === "string" && error.digest.startsWith("NEXT_REDIRECT")) {
+          return;
+        }
+        console.error("Registration error:", error);
+        setServerError(error?.message || "Something went wrong. Please try again.");
       }
     },
   });

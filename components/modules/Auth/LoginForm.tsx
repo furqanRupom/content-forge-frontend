@@ -14,8 +14,6 @@ import { useMutation } from "@tanstack/react-query";
 import { Eye, EyeOff, ArrowRight, UserCog, User } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { toast } from "sonner";
-import { useRouter } from "next/navigation";
 
 interface LoginFormProps {
   redirectPath?: string;
@@ -30,27 +28,9 @@ const stats = [
 const LoginForm = ({ redirectPath }: LoginFormProps) => {
   const [serverError, setServerError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
-  const router = useRouter();
 
   const { mutateAsync, isPending } = useMutation({
     mutationFn: (payload: ILoginPayload) => loginAction(payload, redirectPath),
-    onSuccess: (result: any) => {
-      if (result?.success) {
-        toast.success("Signed in successfully! Welcome back.");
-        router.push("/dashboard");
-      } else {
-        toast.success("Signed in successfully! Welcome back.");
-        router.push("/dashboard");
-      }
-    },
-    onError: (error: any) => {
-      if (error?.digest?.startsWith("NEXT_REDIRECT")) {
-        toast.success("Welcome! verify your email to continue");
-        return;
-      }
-      console.error(`Login failed: ${error.message}`);
-      toast.error(error?.message || "Something went wrong. Please try again.");
-    },
   });
 
   const form = useForm({
@@ -62,13 +42,18 @@ const LoginForm = ({ redirectPath }: LoginFormProps) => {
       setServerError(null);
       try {
         const result = (await mutateAsync(value)) as any;
-        if (!result.success) {
+        if (result?.success === false) {
           setServerError(result.message || "Login failed");
           return;
         }
+        // Successful login is handled by a server redirect in the action.
       } catch (error: any) {
-        console.error(`Login failed: ${error.message}`);
-        setServerError(`Login failed: ${error.message}`);
+        // Next.js redirect throws a NEXT_REDIRECT digest; let navigation proceed.
+        if (typeof error?.digest === "string" && error.digest.startsWith("NEXT_REDIRECT")) {
+          return;
+        }
+        console.error("Login failed:", error);
+        setServerError(error?.message || "Something went wrong. Please try again.");
       }
     },
   });
